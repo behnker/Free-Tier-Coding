@@ -1,13 +1,20 @@
 {
   "name": "free-tier-coding-showcase",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Steampunk-Glassmorphic Remotion Video Studio & Cloudflare Pages Showcase built by $0 Gas City Polecats",
+  "description": "Steampunk-Glassmorphic Remotion Video Studio, Music Reactive Generator & 100-Video Cloudflare Pages Showcase built by $0 Gas City Polecats",
   "scripts": {
+    "ensure-browser": "node scripts/ensure-browser.mjs",
+    "script-review": "node scripts/script-review.mjs",
     "vo": "node scripts/generate-voiceovers.mjs",
+    "mix-audio": "node scripts/mix-master-audio.mjs",
     "render:gct": "npx remotion render src/index.ts GasCityTutorPromo showcase/videos/gas-city-tutor-promo.mp4 --codec=h264 --crf=22",
     "render:freerouter": "npx remotion render src/index.ts FreeRouterExplainer showcase/videos/freerouter-explainer.mp4 --codec=h264 --crf=22",
-    "render:all": "npm run render:gct && npm run render:freerouter"
+    "render:nexite": "npx remotion render src/index.ts NexiteCeoBriefing showcase/videos/nexite-ceo-gas-city-intro.mp4 --codec=h264 --crf=22",
+    "render:launch": "npx remotion render src/index.ts MarketingLaunchVideo showcase/videos/marketing-launch-dream-teams.mp4 --codec=h264 --crf=22",
+    "render:character": "npx remotion render src/index.ts CharacterMusicVideo showcase/videos/character-music-video.mp4 --codec=h264 --crf=22",
+    "render:relaxing": "npx remotion render src/index.ts RelaxingMusicVisualizer showcase/videos/relaxing-music-visualizer.mp4 --codec=h264 --crf=22",
+    "publish:pages": "bash scripts/publish-cloudflare-pages.sh"
   },
   "dependencies": {
     "@remotion/cli": "4.0.286",

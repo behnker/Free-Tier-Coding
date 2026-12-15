@@ -1,0 +1,32 @@
+{
+  "GasCityTutorPromo": {
+    "masterFile": "public/audio/gct-master.mp3",
+    "durationSec": 54.02,
+    "frames30fps": 1621
+  },
+  "FreeRouterExplainer": {
+    "masterFile": "public/audio/freerouter-master.mp3",
+    "durationSec": 61.03,
+    "frames30fps": 1831
+  },
+  "NexiteCeoBriefing": {
+    "masterFile": "public/audio/nexite-ceo-master.mp3",
+    "durationSec": 70.03,
+    "frames30fps": 2101
+  },
+  "MarketingLaunchVideo": {
+    "masterFile": "public/audio/marketing-launch-master.mp3",
+    "durationSec": 45.02,
+    "frames30fps": 1351
+  },
+  "CharacterMusicVideo": {
+    "masterFile": "public/audio/character-music-master.mp3",
+    "durationSec": 37.03,
+    "frames30fps": 1111
+  },
+  "RelaxingMusicVisualizer": {
+    "masterFile": "public/audio/relaxing-music-master.mp3",
+    "durationSec": 45.07,
+    "frames30fps": 1352
+  }
+}
