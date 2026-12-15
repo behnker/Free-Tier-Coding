@@ -1,0 +1,5 @@
+.beads/
+.gc/
+.agents/
+.claude/
+node_modules/
