@@ -3,3 +3,7 @@
 .agents/
 .claude/
 node_modules/
+showcase/videos/*.mp4
+public/audio/PROBE*
+public/audio/suno-gqom-source.mp3
+public/audio/*-vo.mp3

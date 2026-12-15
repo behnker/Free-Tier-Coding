@@ -1,0 +1,16 @@
+{
+  "gct-promo-vo": {
+    "file": "public/audio/gct-promo-vo.mp3",
+    "bytes": 1220065,
+    "durationSec": 50.81,
+    "recommendedFrames30fps": 1615,
+    "script": "Welcome to Gas City — where autonomous AI software teams run like a precision brass steam engine. Most newcomers hit a wall with multi-agent orchestration: unfamiliar terminal jargon, runaway token bills, and zero visibility into what agents are actually building. Gas City Tutor version three solves this. Step through a calm, five-station brass conveyor — from filing your first Bead, to slinging autonomous Polecats, inspecting Witness patrols, passing Refinery quality gates, and sweeping transient Wisps clean. Click forty plain-English tooltips, practice in a zero-install browser simulator, and explore forty-five vetted community packs — completely free, at zero dollars. Open Gas City Tutor today, fire the pistons, and master autonomous software engineering."
+  },
+  "freerouter-explainer-vo": {
+    "file": "public/audio/freerouter-explainer-vo.mp3",
+    "bytes": 1391220,
+    "durationSec": 57.94,
+    "recommendedFrames30fps": 1829,
+    "script": "Running a multi-agent engineering town shouldn't drain your wallet — or expose private code to training models. Meet G-C FreeRouter version two-point-one: the local steampunk dispatch cockpit for Gas City. Point your city roles at localhost port forty-ten, and FreeRouter orchestrates eleven free-tier providers — including NVIDIA NIM, Groq L-P-U, Cloudflare AI Gateway, and Google AI Studio — in one resilient zero-dollar waterfall. When one vendor hits a rate limit, FreeRouter fails over in milliseconds. Its Critical tau-equals-zero quality gate refuses silent downgrades on Mayor architecture tasks, while its Zero-Train privacy shield blocks free endpoints that train on your prompts. Clone G-C FreeRouter, lock your spend to zero dollars, and keep Gas City's pistons firing around the clock."
+  }
+}

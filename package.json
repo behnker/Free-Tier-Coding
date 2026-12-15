@@ -1,0 +1,23 @@
+{
+  "name": "free-tier-coding-showcase",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Steampunk-Glassmorphic Remotion Video Studio & Cloudflare Pages Showcase built by $0 Gas City Polecats",
+  "scripts": {
+    "vo": "node scripts/generate-voiceovers.mjs",
+    "render:gct": "npx remotion render src/index.ts GasCityTutorPromo showcase/videos/gas-city-tutor-promo.mp4 --codec=h264 --crf=22",
+    "render:freerouter": "npx remotion render src/index.ts FreeRouterExplainer showcase/videos/freerouter-explainer.mp4 --codec=h264 --crf=22",
+    "render:all": "npm run render:gct && npm run render:freerouter"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.286",
+    "@remotion/media-utils": "4.0.286",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.286"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.7.2"
+  }
+}
