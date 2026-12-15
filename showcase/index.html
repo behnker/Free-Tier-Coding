@@ -1,11 +1,316 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="night">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Free-Tier-Coding Showcase — Gas City Steampunk Explainer Catalogue</title>
+  <meta name="description" content="Free-Tier-Coding Showcase: Gas City Steampunk explainer catalogue, built by autonomous $0.00 Gas City Polecats on the Free-Tier-Coding rig." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Saira:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <h1>Free-Tier-Coding Showcase</h1>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">⚙</span>
+        <div class="brand-text">
+          <span class="brand-name">Free-Tier-Coding Showcase</span>
+          <span class="brand-tagline">Gas City Steampunk Explainer Catalogue</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="status-badge" id="costBadge">$0.00 · Zero-Train</span>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to Daylight Paper theme">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label" id="themeLabel">Steampunk Night</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero glass-panel" id="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Autonomous Rig · Cloudflare Pages</p>
+        <h1>Free-Tier-Coding Showcase — Gas City Steampunk Explainer Catalogue</h1>
+        <p class="hero-subtitle">
+          This entire showcase and its 1080p Remotion videos were built by autonomous
+          <strong>$0.00 Gas City Polecats</strong> on the <code>Free-Tier-Coding</code> rig
+          (routed via <code>gc-free-router</code> Zero-Train models), narrated via
+          <strong>ElevenLabs</strong>, and scored with
+          <strong>Suno (<code>PROBE gqom-recipe uthayela</code>)</strong>.
+        </p>
+        <div class="hero-actions">
+          <a href="#project-tutor" class="btn btn-gold">Watch Gas City Tutor</a>
+          <a href="#project-freerouter" class="btn btn-ghost">Watch Free-Router</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="./brand/characters.jpg" alt="Gas City steampunk polecat characters" loading="lazy" />
+        <div class="hero-visual-caption glass-panel">
+          <span class="caption-dot"></span> Polecat crew on the brass conveyor
+        </div>
+      </div>
+    </section>
+
+    <nav class="filter-tabs" aria-label="Showcase sections">
+      <button class="filter-tab is-active" data-filter="all">All Projects</button>
+      <button class="filter-tab" data-filter="tutor">1. Gas City Tutor v3.0</button>
+      <button class="filter-tab" data-filter="freerouter">2. gc-free-router v2.1</button>
+      <button class="filter-tab" data-filter="benchmarks">$0 Benchmark Proof</button>
+      <button class="filter-tab" data-filter="resources">Get Started &amp; Resources</button>
+    </nav>
+
+    <section class="catalogue-section" id="project-tutor" data-category="tutor">
+      <div class="section-heading">
+        <span class="section-kicker">Project 1 · Steampunk Promo</span>
+        <h2>Gas City Tutor v3.0</h2>
+        <p>A calm, jargon-free guided tour of the Gas City multi-agent engine — from filing a bead to watching the refinery merge it.</p>
+      </div>
+      <div class="project-layout">
+        <div class="video-block glass-panel">
+          <div class="video-frame">
+            <video id="tutorVideo" controls preload="metadata" poster="./brand/tutor-v3-ui.jpg" width="1920" height="1080">
+              <source src="./videos/gas-city-tutor-promo.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video.
+            </video>
+          </div>
+          <div class="chapter-bar" role="group" aria-label="Gas City Tutor video chapters">
+            <button class="chapter-btn" data-video="tutorVideo" data-time="0">0:00 The Problem</button>
+            <button class="chapter-btn" data-video="tutorVideo" data-time="10">0:10 5-Station Brass Conveyor</button>
+            <button class="chapter-btn" data-video="tutorVideo" data-time="26">0:26 Beginner UX &amp; Tooltips</button>
+            <button class="chapter-btn" data-video="tutorVideo" data-time="41">0:41 Get Started</button>
+          </div>
+          <div class="video-meta">
+            <span class="meta-pill">1080p · 16:9</span>
+            <span class="meta-pill">Remotion</span>
+            <span class="meta-pill">ElevenLabs narration</span>
+            <span class="meta-pill">Suno · gqom-recipe uthayela</span>
+          </div>
+        </div>
+
+        <div class="detail-column">
+          <article class="glass-panel detail-card">
+            <h3>The Problem It Solves</h3>
+            <ul class="problem-list">
+              <li>Steep multi-agent CLI jargon</li>
+              <li>Token-cost fear for beginners</li>
+              <li>Invisible background worker state</li>
+            </ul>
+          </article>
+
+          <article class="glass-panel detail-card">
+            <h3>The Process Steps Covered</h3>
+            <ol class="conveyor-steps">
+              <li><span class="step-no">1</span> File Bead</li>
+              <li><span class="step-no">2</span> Sling Polecat</li>
+              <li><span class="step-no">3</span> Witness Patrol</li>
+              <li><span class="step-no">4</span> Refinery Merge Gate</li>
+              <li><span class="step-no">5</span> Wisp &amp; Dolt Cleanup</li>
+            </ol>
+            <img class="detail-image" src="./brand/bead-on-belt.webp" alt="A bead riding the brass conveyor" loading="lazy" />
+          </article>
+
+          <article class="glass-panel detail-card">
+            <h3>Benefits Delivered</h3>
+            <ul class="benefit-list">
+              <li>Calm 5-chapter Beginner Mode + 88-command Operator Mode</li>
+              <li>40 clickable plain-English jargon tooltips</li>
+              <li>Zero-install browser terminal simulator</li>
+              <li>14 micro-practices</li>
+              <li>45 vetted community &amp; official registry packs at <span class="gold">$0.00</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <div class="resources-row">
+        <article class="glass-panel resource-card">
+          <h3>How to Get Started</h3>
+          <ol class="start-steps">
+            <li>
+              <span>Install the pack into your rig</span>
+              <div class="copy-row">
+                <code>gc import add https://github.com/behnker/Gas_City_Tutor</code>
+                <button class="copy-btn" data-copy="gc import add https://github.com/behnker/Gas_City_Tutor" aria-label="Copy command">Copy</button>
+              </div>
+            </li>
+            <li>
+              <span>Open the live web tutor in your browser</span>
+              <div class="copy-row">
+                <code>https://gas-city-tutor.ralph-behnke91.workers.dev</code>
+                <a class="copy-btn link-btn" href="https://gas-city-tutor.ralph-behnke91.workers.dev" target="_blank" rel="noopener">Open ↗</a>
+              </div>
+            </li>
+          </ol>
+        </article>
+        <article class="glass-panel resource-card" data-category="resources">
+          <h3>Where the Resources Are</h3>
+          <ul class="resource-links">
+            <li><a href="https://gas-city-tutor.ralph-behnke91.workers.dev" target="_blank" rel="noopener">Live Web Tutor ↗</a></li>
+            <li><a href="https://github.com/behnker/Gas_City_Tutor" target="_blank" rel="noopener">GitHub Pack Repo ↗</a></li>
+            <li><a href="https://registry.gascity.com/" target="_blank" rel="noopener">Official Pack Registry ↗</a></li>
+            <li><a href="https://docs.gascity.com/" target="_blank" rel="noopener">Gas City Documentation ↗</a></li>
+          </ul>
+          <img class="resource-thumb" src="./brand/lexicon.jpg" alt="Gas City steampunk lexicon poster" loading="lazy" />
+        </article>
+      </div>
+    </section>
+
+    <section class="catalogue-section" id="project-freerouter" data-category="freerouter">
+      <div class="section-heading">
+        <span class="section-kicker">Project 2 · Steampunk Dispatch Explainer</span>
+        <h2>gc-free-router v2.1</h2>
+        <p>An eleven-provider, $0 waterfall dispatcher with Critical τ=0 gates, Cloudflare AI Gateway cache, and sub-second failover.</p>
+      </div>
+      <div class="project-layout">
+        <div class="video-block glass-panel">
+          <div class="video-frame">
+            <video id="freerouterVideo" controls preload="metadata" poster="./brand/freerouter-v2-cockpit.jpg" width="1920" height="1080">
+              <source src="./videos/freerouter-explainer.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video.
+            </video>
+          </div>
+          <div class="chapter-bar" role="group" aria-label="gc-free-router video chapters">
+            <button class="chapter-btn" data-video="freerouterVideo" data-time="0">0:00 The Problem</button>
+            <button class="chapter-btn" data-video="freerouterVideo" data-time="11">0:11 11-Provider $0 Waterfall</button>
+            <button class="chapter-btn" data-video="freerouterVideo" data-time="30">0:30 Critical τ=0 &amp; Zero-Train Gates</button>
+            <button class="chapter-btn" data-video="freerouterVideo" data-time="48">0:48 Get Started</button>
+          </div>
+          <div class="video-meta">
+            <span class="meta-pill">1080p · 16:9</span>
+            <span class="meta-pill">Remotion</span>
+            <span class="meta-pill">ElevenLabs narration</span>
+            <span class="meta-pill">Suno · gqom-recipe uthayela</span>
+          </div>
+        </div>
+
+        <div class="detail-column">
+          <article class="glass-panel detail-card">
+            <h3>The Problem It Solves</h3>
+            <ul class="problem-list">
+              <li>Unpredictable multi-agent API bills</li>
+              <li>Weekly CLI subscription caps</li>
+              <li>Single-vendor 429 stalls</li>
+              <li>Free endpoints training on private code</li>
+            </ul>
+          </article>
+
+          <article class="glass-panel detail-card">
+            <h3>The Process Steps Covered</h3>
+            <ol class="conveyor-steps">
+              <li><span class="step-no">1</span> Local :4010 OpenAI Proxy</li>
+              <li><span class="step-no">2</span> Zero-Train &amp; Critical (τ=0) Pre-Flight Gate</li>
+              <li><span class="step-no">3</span> 11-Provider $0 Waterfall + CF AI Gateway Cache</li>
+              <li><span class="step-no">4</span> Sub-Second 429/402 Failover &amp; 9,500-Neuron Cap</li>
+              <li><span class="step-no">5</span> Live In-Flight &amp; Per-Project Audit Ledger</li>
+            </ol>
+            <img class="detail-image" src="./brand/bead-quality-gate.webp" alt="Refinery quality gate inspecting a bead" loading="lazy" />
+          </article>
+
+          <article class="glass-panel detail-card" id="benchmarks" data-category="benchmarks">
+            <h3>Benefits Delivered + Verified Live Benchmark Table</h3>
+            <div class="table-wrap">
+              <table class="benchmark-table">
+                <thead>
+                  <tr>
+                    <th>Provider / Model</th>
+                    <th>Tests</th>
+                    <th>Highlights</th>
+                    <th>Cost</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>NVIDIA Inkling 2 Mini</td>
+                    <td><span class="badge-green">8/8 tests</span></td>
+                    <td>244 tok/s</td>
+                    <td class="gold">$0.00 Zero-Train</td>
+                  </tr>
+                  <tr>
+                    <td>NVIDIA Nemotron 3 Ultra 550B</td>
+                    <td><span class="badge-green">8/8 tests</span></td>
+                    <td>Zero-Train verified</td>
+                    <td class="gold">$0.00 Zero-Train</td>
+                  </tr>
+                  <tr>
+                    <td>Google Gemini 3.5 Flash</td>
+                    <td><span class="badge-green">8/8 tests</span></td>
+                    <td>1M ctx</td>
+                    <td class="gold">$0.00</td>
+                  </tr>
+                  <tr>
+                    <td>Groq GPT-OSS 120B</td>
+                    <td><span class="badge-green">Verified</span></td>
+                    <td>333 tok/s &amp; 52 ms CF Gateway Cache Hit</td>
+                    <td class="gold">$0.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="resources-row">
+        <article class="glass-panel resource-card" data-category="resources">
+          <h3>How to Get Started</h3>
+          <ol class="start-steps">
+            <li>
+              <span>Install the pack into your rig</span>
+              <div class="copy-row">
+                <code>gc import add https://github.com/behnker/gc-free-router</code>
+                <button class="copy-btn" data-copy="gc import add https://github.com/behnker/gc-free-router" aria-label="Copy command">Copy</button>
+              </div>
+            </li>
+            <li>
+              <span>Add a free provider key</span>
+              <div class="copy-row">
+                <code>freerouter add-key nvidia</code>
+                <button class="copy-btn" data-copy="freerouter add-key nvidia" aria-label="Copy command">Copy</button>
+              </div>
+            </li>
+            <li>
+              <span>Lock the budget to zero</span>
+              <div class="copy-row">
+                <code>freerouter set-budget 0</code>
+                <button class="copy-btn" data-copy="freerouter set-budget 0" aria-label="Copy command">Copy</button>
+              </div>
+            </li>
+            <li>
+              <span>Enforce the per-project Zero-Train policy</span>
+              <div class="copy-row">
+                <code>freerouter project-policy set Free-Tier-Coding --mode free-only --no-train</code>
+                <button class="copy-btn" data-copy="freerouter project-policy set Free-Tier-Coding --mode free-only --no-train" aria-label="Copy command">Copy</button>
+              </div>
+            </li>
+          </ol>
+        </article>
+        <article class="glass-panel resource-card" data-category="resources">
+          <h3>Where the Resources Are</h3>
+          <ul class="resource-links">
+            <li><a href="https://github.com/behnker/gc-free-router" target="_blank" rel="noopener">GitHub Pack Repo ↗</a></li>
+            <li><a href="https://github.com/behnker/gc-free-router/blob/main/ZERO_BUDGET_QUICKSTART.md" target="_blank" rel="noopener">Non-Technical $0.00 Setup Guide ↗</a></li>
+            <li><a href="https://github.com/behnker/Free-Tier-Coding" target="_blank" rel="noopener">Video Studio &amp; Showcase Source Repo ↗</a></li>
+          </ul>
+          <img class="resource-thumb" src="./brand/freerouter-v2-cockpit.jpg" alt="gc-free-router v2 cockpit" loading="lazy" />
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer glass-panel" data-category="resources">
+      <p>
+        Built by autonomous <strong>$0.00 Gas City Polecats</strong> on the <code>Free-Tier-Coding</code> rig ·
+        routed via <code>gc-free-router</code> Zero-Train models · narrated via <strong>ElevenLabs</strong> ·
+        scored with <strong>Suno</strong> (<code>PROBE gqom-recipe uthayela</code>).
+      </p>
+      <p class="footer-meta">Deployed to Cloudflare Pages · free-tier-coding-showcase</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
 </body>
 </html>
