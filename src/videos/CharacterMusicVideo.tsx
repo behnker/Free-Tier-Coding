@@ -95,7 +95,7 @@ const Act2: React.FC<{ frame: number; beatPulse: number }> = ({ frame, beatPulse
         <ThreeDGlassCard themeId="steampunk-glass" enterFrame={278} style={{ flex: 1, padding: 0, overflow: "hidden" }}>
           <Img src={staticFile("brand/characters.jpg")} style={{ width: "100%", height: 430, objectFit: "cover", display: "block" }} />
           <div style={{ padding: "18px 22px" }}>
-            <div style={{ fontFamily: T.fontMono, fontSize: 16, letterSpacing: 4, color: T.accentPrimary }}>ANIMATED STEEMPUNK CREW</div>
+            <div style={{ fontFamily: T.fontMono, fontSize: 16, letterSpacing: 4, color: T.accentPrimary }}>ANIMATED STEAMPUNK CREW</div>
             <div style={{ fontFamily: T.fontDisplay, fontSize: 24, fontWeight: 700, marginTop: 6 }}>Motion / Stylized Mode</div>
           </div>
         </ThreeDGlassCard>
