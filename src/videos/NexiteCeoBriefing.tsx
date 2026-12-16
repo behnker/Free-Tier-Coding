@@ -33,7 +33,7 @@ const Act1: React.FC<{ frame: number }> = ({ frame }) => {
   const pulse = 0.75 + 0.25 * Math.sin(frame * 0.12);
   return (
     <AbsoluteFill style={{ opacity: 1 }}>
-      <div style={{ position: "absolute", top: 250, left: 0, right: 0, textAlign: "center" }}>
+      <div style={{ position: "absolute", top: 120, left: 0, right: 0, textAlign: "center" }}>
         <Badge frame={frame} />
         <h1 style={{
           fontSize: 62, fontWeight: 800, lineHeight: 1.18, margin: "0 auto", maxWidth: 1500,
@@ -146,11 +146,6 @@ const Act4: React.FC<{ frame: number }> = ({ frame }) => {
         ))}
       </div>
       <div style={{ position: "absolute", bottom: 18, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
-        <div style={{
-          fontFamily: T.fontLabel, fontSize: 26, fontWeight: 700, color: T.textPrimary,
-          background: "rgba(8,13,22,0.8)", border: `1px solid ${T.glassBorder}`, borderRadius: 999,
-          padding: "12px 30px", opacity: fadeIn(frame, 1780),
-        }}>Outcome: a governed engineering organization that ships nightly — not a chat window.</div>
         <AudioReactiveSpectrum audioSrc="audio/nexite-ceo-master.mp3" themeId={THEME} bars={32} height={56} />
         <div style={{ width: 1400, height: 6, background: "rgba(226,232,240,0.12)", borderRadius: 99, overflow: "hidden" }}>
           <div style={{ height: "100%", width: `${(frame / 2100) * 100}%`, background: `linear-gradient(90deg, ${T.accentPrimary}, ${T.accentSecondary})`, borderRadius: 99 }} />
