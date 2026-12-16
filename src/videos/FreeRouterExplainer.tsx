@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, Img, useCurrentFrame, useVideoConfig, staticFile, interpolate, spring } from "remotion";
 import { GC_TOKENS, blueprintBackgroundStyle, glassPanelStyle, goldGlassPanelStyle } from "../theme";
+import { ParallaxGearField, FloatingEmberParticles, AudioReactiveSpectrum, ThreeDGlassCard } from "../components/MotionPrimitives";
 
 const GOLD = GC_TOKENS.gold300;
 const GOLD400 = GC_TOKENS.gold400;
@@ -74,7 +75,7 @@ const Act1: React.FC<{ frame: number }> = ({ frame }) => {
       <ActTag text="ACT 1 // THE PROBLEM SOLVED" frame={frame} start={4} />
       <div style={{ position: "absolute", top: 120, left: 72, right: 72 }}>
         <div style={{ fontFamily: GC_TOKENS.fontMono, fontSize: 20, color: GC_TOKENS.emeraldBright, letterSpacing: 4, marginBottom: 14, opacity: fadeIn(frame, 10) }}>
-          GC-FREE-ROUTER v2.1 • LOCAL :4010 DISPATCH COCKPIT
+          GC-FREE-ROUTER v2.2 • LOCAL :4010 DISPATCH COCKPIT
         </div>
         <h1 style={{ fontSize: 58, fontWeight: 800, lineHeight: 1.18, margin: 0, color: GC_TOKENS.textPrimary, opacity: fadeIn(frame, 18), textShadow: "0 4px 30px rgba(0,0,0,0.6)" }}>
           Run Gas City Around the Clock —<br />
@@ -86,13 +87,13 @@ const Act1: React.FC<{ frame: number }> = ({ frame }) => {
       </div>
       <div style={{ position: "absolute", bottom: 170, left: 72, right: 380, display: "flex", gap: 22, alignItems: "flex-end" }}>
         {problems.map((p, i) => (
-          <div key={p} style={{
+          <ThreeDGlassCard key={p} enterFrame={40 + i * 22} style={{
             flex: 1, opacity: fadeIn(frame, 40 + i * 22), transform: `translateY(${(1 - fadeIn(frame, 40 + i * 22)) * 40}px)`,
             ...glassPanelStyle, padding: "26px 22px", borderTop: `4px solid ${i === 0 ? GC_TOKENS.crimson : i === 1 ? GC_TOKENS.gold400 : GC_TOKENS.emerald}`,
           }}>
             <div style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.35, color: GC_TOKENS.textPrimary }}>{p}</div>
             <div style={{ marginTop: 14, fontFamily: GC_TOKENS.fontMono, fontSize: 17, color: GC_TOKENS.emeraldBright }}>→ SOLVED</div>
-          </div>
+          </ThreeDGlassCard>
         ))}
       </div>
     </AbsoluteFill>
@@ -172,13 +173,13 @@ const Act3: React.FC<{ frame: number }> = ({ frame }) => {
         </div>
         <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 22 }}>
           {pillars.map((p, i) => (
-            <div key={p.title} style={{ ...goldGlassPanelStyle, padding: "24px 28px", opacity: fadeIn(local, 20 + i * 26), borderLeft: `6px solid ${p.color}` }}>
+            <ThreeDGlassCard key={p.title} enterFrame={20 + i * 26} highlight style={{ ...goldGlassPanelStyle, padding: "24px 28px", opacity: fadeIn(local, 20 + i * 26), borderLeft: `6px solid ${p.color}` }}>
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <div style={{ width: 14, height: 14, borderRadius: "50%", background: p.color, boxShadow: `0 0 12px ${p.color}` }} />
                 <div style={{ fontSize: 26, fontWeight: 800, color: GC_TOKENS.textPrimary }}>{p.title}</div>
               </div>
               <div style={{ marginTop: 10, fontSize: 21, lineHeight: 1.4, color: GC_TOKENS.textMuted }}>{p.body}</div>
-            </div>
+            </ThreeDGlassCard>
           ))}
         </div>
       </div>
@@ -197,7 +198,7 @@ const Act4: React.FC<{ frame: number }> = ({ frame }) => {
   return (
     <AbsoluteFill style={{ ...blueprintBackgroundStyle, opacity: fadeOut, alignItems: "center", justifyContent: "center" }}>
       <ActTag text="ACT 4 // HOW TO GET STARTED" frame={local} start={0} />
-      <div style={{ ...goldGlassPanelStyle, width: 1300, padding: 0, overflow: "hidden", opacity: fadeIn(local, 10) }}>
+      <ThreeDGlassCard enterFrame={10} highlight style={{ ...goldGlassPanelStyle, width: 1300, padding: 0, overflow: "hidden", opacity: fadeIn(local, 10) }}>
         <div style={{ background: "rgba(3,6,12,0.9)", padding: "14px 22px", borderBottom: `1px solid ${GC_TOKENS.glassBorder}`, display: "flex", gap: 10 }}>
           <div style={{ width: 14, height: 14, borderRadius: "50%", background: GC_TOKENS.crimson }} />
           <div style={{ width: 14, height: 14, borderRadius: "50%", background: GC_TOKENS.gold400 }} />
@@ -211,7 +212,7 @@ const Act4: React.FC<{ frame: number }> = ({ frame }) => {
             </div>
           ))}
         </div>
-      </div>
+      </ThreeDGlassCard>
       <div style={{ marginTop: 46, fontFamily: GC_TOKENS.fontMono, fontSize: 20, color: GC_TOKENS.textMuted, letterSpacing: 3, opacity: fadeIn(local, 110) }}>
         ZERO SURPRISE BILLS • ZERO DATA TRAINING • $0.00 LIMIT
       </div>
@@ -236,6 +237,11 @@ export const FreeRouterExplainer: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: GC_TOKENS.navy900 }}>
       <Audio src={staticFile("audio/freerouter-master.mp3")} />
+      <ParallaxGearField themeId="steampunk-glass" opacity={0.18} />
+      <FloatingEmberParticles count={30} color="#f2d995" speed={0.85} />
+      <div style={{ position: "absolute", right: 72, bottom: 48 }}>
+        <AudioReactiveSpectrum audioSrc="audio/freerouter-master.mp3" bars={28} height={46} />
+      </div>
       {frame < 330 && <Act1 frame={frame} />}
       {frame >= 330 && frame < 900 && <Act2 frame={frame} />}
       {frame >= 900 && frame < 1440 && <Act3 frame={frame} />}
