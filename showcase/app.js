@@ -191,7 +191,8 @@
   // ---------- Stage ----------
   const chapterTime = (btn, v) => {
     const time = parseFloat(btn.getAttribute('data-time'));
-    if (!stageVideo.getAttribute('src') && stageVideo.querySelector('source')) return;
+    const sourceEl = stageVideo.querySelector('source');
+    if (!stageVideo.getAttribute('src') && !(sourceEl && sourceEl.getAttribute('src'))) return;
     const activate = () => { stageVideo.currentTime = time; const p = stageVideo.play(); if (p && p.catch) p.catch(() => {}); };
     if (stageVideo.readyState >= 1) activate();
     else stageVideo.addEventListener('loadedmetadata', activate, { once: true });
@@ -235,8 +236,8 @@
     const links = ['https://gas-city-tutor.ralph-behnke91.workers.dev', 'https://github.com/behnker/Gas_City_Tutor', 'https://github.com/behnker/gc-free-router', 'https://github.com/behnker/Free-Tier-Coding'];
     return `<div class="resource-links">${links.map((l) => `<a class="link-btn" href="${l}" target="_blank" rel="noopener">${l}</a>`).join('')}</div>
       <div class="copy-row">
-        <button class="btn btn-gold copy-btn" data-copy="npx gas-city-tutor">Copy CLI: npx gas-city-tutor</button>
-        <button class="btn btn-ghost copy-btn" data-copy="gc-free-router --help">Copy: gc-free-router --help</button>
+        <button class="btn btn-gold copy-btn" data-copy="gc import add https://github.com/behnker/Gas_City_Tutor">Copy: gc import add Gas_City_Tutor</button>
+        <button class="btn btn-ghost copy-btn" data-copy="gc import add https://github.com/behnker/gc-free-router">Copy: gc import add gc-free-router</button>
       </div>`;
   };
   const musicPanel = (v) => {
@@ -386,8 +387,8 @@
       subGain.gain.exponentialRampToValueAtTime(0.05, t + 0.45);
       setTimeout(pulse, 60000 / viz.bpm);
     };
-    pulse();
     viz.synthNodes = { oscs, sub, subGain, gain };
+    pulse();
     vizState.textContent = 'synth loop live';
     vizBpm.textContent = viz.bpm + ' BPM';
     startVizLoop();
