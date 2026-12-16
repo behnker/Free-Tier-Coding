@@ -11,6 +11,7 @@ import {
   spring,
 } from "remotion";
 import { GC_TOKENS, blueprintBackgroundStyle, glassPanelStyle, goldGlassPanelStyle } from "../theme";
+import { ParallaxGearField, FloatingEmberParticles, AudioReactiveSpectrum, ThreeDGlassCard } from "../components/MotionPrimitives";
 
 const GOLD = GC_TOKENS.gold300;
 const GOLD_DEEP = GC_TOKENS.gold400;
@@ -21,7 +22,7 @@ const Captions: { start: number; end: number; text: string }[] = [
   { start: 0, end: 300, text: "Multi-agent engineering, made understandable" },
   { start: 300, end: 780, text: "Bead in. Polecat out. Refinery merges." },
   { start: 780, end: 1230, text: "Beginner UX. $0.00. Ready to learn." },
-  { start: 1230, end: 1620, text: "Gas City Tutor v3.0 — start your first mission" },
+  { start: 1230, end: 1620, text: "Gas City Tutor v3.1 — start your first mission" },
 ];
 
 const CaptionStrip: React.FC = () => {
@@ -160,7 +161,7 @@ const Act1: React.FC = () => {
           opacity: pillIn,
         }}
       >
-        GAS CITY TUTOR v3.0 • $0.00 INTERACTIVE ACADEMY
+        GAS CITY TUTOR v3.1 • $0.00 INTERACTIVE ACADEMY
       </div>
       <h1
         style={{
@@ -184,15 +185,15 @@ const Act1: React.FC = () => {
       {cards.map((c, i) => {
         const s = spring({ frame: frame - c.delay, fps, config: { damping: 14, stiffness: 110 } });
         return (
-          <div
+          <ThreeDGlassCard
             key={i}
+            enterFrame={c.delay}
             style={{
               position: "absolute",
               top: 470 + i * 120,
               left: 100,
               width: 720,
               padding: "22px 28px",
-              ...glassPanelStyle,
               transform: `translateX(${(1 - s) * -60}px)`,
               opacity: s,
               fontFamily: GC_TOKENS.fontLabel,
@@ -205,7 +206,7 @@ const Act1: React.FC = () => {
           >
             <span style={{ color: EMERALD, fontSize: 24 }}>◆</span>
             {c.text}
-          </div>
+          </ThreeDGlassCard>
         );
       })}
       <div style={imgStyle}>
@@ -222,7 +223,7 @@ const Station: React.FC<{ index: number; label: string; active: boolean }> = ({ 
   <div
     style={{
       position: "absolute",
-      top: 480,
+      top: 310,
       left: 120 + index * 360,
       width: 300,
       textAlign: "center",
@@ -261,6 +262,18 @@ const Station: React.FC<{ index: number; label: string; active: boolean }> = ({ 
     >
       {label}
     </div>
+    <div
+      style={{
+        position: "absolute",
+        top: 185,
+        left: "50%",
+        width: 4,
+        height: 105,
+        marginLeft: -2,
+        background: `linear-gradient(180deg, ${active ? GOLD : GC_TOKENS.glassBorder}, transparent)`,
+        boxShadow: active ? "0 0 10px rgba(242,217,149,0.6)" : "none",
+      }}
+    />
   </div>
 );
 
@@ -369,7 +382,7 @@ const Act3: React.FC = () => {
       >
         Beginner UX <span style={{ color: GOLD }}>&amp; Key Benefits</span>
       </h2>
-      <div
+      <ThreeDGlassCard
         style={{
           position: "absolute",
           left: 90,
@@ -385,8 +398,8 @@ const Act3: React.FC = () => {
         <div style={{ width: "100%", height: "100%", borderRadius: 12, overflow: "hidden" }}>
           <Img src={staticFile("brand/tutor-v3-ui.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         </div>
-      </div>
-      <div
+      </ThreeDGlassCard>
+      <ThreeDGlassCard
         style={{
           position: "absolute",
           left: 90,
@@ -402,13 +415,15 @@ const Act3: React.FC = () => {
         <div style={{ width: "100%", height: "100%", borderRadius: 12, overflow: "hidden" }}>
           <Img src={staticFile("brand/lexicon.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         </div>
-      </div>
+      </ThreeDGlassCard>
       <div style={{ position: "absolute", left: 820, top: 160, width: 940 }}>
         {badges.map((b, i) => {
           const s = spring({ frame: frame - b.delay, fps, config: { damping: 12, stiffness: 120 } });
           return (
-            <div
+            <ThreeDGlassCard
               key={i}
+              enterFrame={b.delay}
+              highlight
               style={{
                 marginBottom: 26,
                 padding: "24px 28px",
@@ -435,7 +450,7 @@ const Act3: React.FC = () => {
                 {i + 1}.
               </span>
               <span>{b.text}</span>
-            </div>
+            </ThreeDGlassCard>
           );
         })}
       </div>
@@ -455,7 +470,9 @@ const Act4: React.FC = () => {
   ];
   return (
     <AbsoluteFill style={{ ...blueprintBackgroundStyle, opacity: fadeOut }}>
-      <div
+      <ThreeDGlassCard
+        enterFrame={10}
+        highlight
         style={{
           position: "absolute",
           top: "50%",
@@ -511,7 +528,7 @@ const Act4: React.FC = () => {
             </div>
           ))}
         </div>
-      </div>
+      </ThreeDGlassCard>
     </AbsoluteFill>
   );
 };
@@ -520,6 +537,11 @@ export const GasCityTutorPromo: React.FC = () => {
   return (
     <AbsoluteFill style={{ ...blueprintBackgroundStyle }}>
       <Audio src={staticFile("audio/gct-master.mp3")} />
+      <ParallaxGearField themeId="steampunk-glass" opacity={0.18} />
+      <FloatingEmberParticles count={30} color="#f2d995" speed={0.85} />
+      <div style={{ position: "absolute", right: 72, bottom: 48 }}>
+        <AudioReactiveSpectrum audioSrc="audio/gct-master.mp3" bars={28} height={46} />
+      </div>
       <Sequence from={0} durationInFrames={300}>
         <Act1 />
       </Sequence>
