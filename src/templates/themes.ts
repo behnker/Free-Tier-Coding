@@ -1,4 +1,4 @@
-// src/templates/themes.ts — 5 Selectable Brand & Visual Theme Templates for Code-as-Video
+// src/templates/themes.ts — 6 Selectable Brand & Visual Theme Templates for Code-as-Video
 import React from "react";
 
 export type BrandThemeId =
@@ -6,7 +6,8 @@ export type BrandThemeId =
   | "executive-minimal"
   | "neon-launch"
   | "aurora-zen"
-  | "daylight-editorial";
+  | "daylight-editorial"
+  | "nexite-phygital";
 
 export interface BrandThemeTemplate {
   id: BrandThemeId;
@@ -123,6 +124,25 @@ export const BRAND_THEMES: Record<BrandThemeId, BrandThemeTemplate> = {
     fontDisplay: "'Space Grotesk', system-ui, sans-serif",
     fontLabel: "'Saira', system-ui, sans-serif",
     fontMono: "'IBM Plex Mono', monospace",
+  },
+  "nexite-phygital": {
+    id: "nexite-phygital",
+    name: "Nexite.io Phygital Retail Intelligence",
+    tagline: "Deep phygital store navy (#0A1428), signature Nexite coral (#FE6E4C / #FE987F), connected-merchandise blue (#45A7CE), and crisp store telemetry cards",
+    bgBase: "#0a1428",
+    bgSecondary: "#101c2a",
+    glassBg: "rgba(16, 28, 44, 0.86)",
+    glassBorder: "rgba(148, 163, 184, 0.22)",
+    accentBorder: "rgba(254, 110, 76, 0.64)",
+    accentPrimary: "#fe6e4c",
+    accentSecondary: "#45a7ce",
+    accentTertiary: "#13a86b",
+    textPrimary: "#f9fafb",
+    textMuted: "#b6c4d6",
+    gridColor: "rgba(69, 167, 206, 0.055)",
+    fontDisplay: "'Montserrat', 'Libre Franklin', 'Space Grotesk', system-ui, sans-serif",
+    fontLabel: "'Libre Franklin', 'Montserrat', system-ui, sans-serif",
+    fontMono: "'IBM Plex Mono', 'Consolas', monospace",
   },
 };
 
